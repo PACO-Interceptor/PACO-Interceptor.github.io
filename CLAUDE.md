@@ -97,8 +97,9 @@ the hardware or the simulation are fine.
 
 ## Project diary
 
-`overview/diary.md` documents the process by linking to the team's LinkedIn posts; their photos
-and videos stay on LinkedIn instead of being copied into this repo. Newest entry first, one `##`
-per post: `## YYYY-MM-DD · Short title`, two or three plain sentences on what was done, then
-`[See the post on LinkedIn](<link>)`. Check the post text for the personal data above before
-summarising it.
+`overview/diary.md` documents the process from the team's LinkedIn posts. One `##` per post with
+a short title and two or three plain sentences on what was done (prefix the date,
+`## YYYY-MM-DD · Title`, when it is known), newest first. Photos go in `docs/public/diary/` as
+`.webp`, cropped to the photo (no LinkedIn UI) and without metadata; videos stay on LinkedIn and
+are linked. The post links are listed at the end of the page. Check the post text and photos for
+the personal data above before using them.
