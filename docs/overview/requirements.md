@@ -73,7 +73,7 @@ The speed targets are for the final vehicle. For the first flights the team agre
 
 | ID | Requirement | Proto |
 |---|---|:-:|
-| plat_LLRs_COMMS_EXT01 | Video link protocol: [TBD]. | ✓ |
+| plat_LLRs_COMMS_EXT01 | Video link protocol: RubyFPV over 5.8 GHz, fed by H.264 over RTP from the Jetson. See [Datalink](/subsystems/datalink/). | ✓ |
 | plat_LLRs_COMMS_EXT02 | RC link protocol: [TBD]. | ✓ |
 | plat_LLRs_COMMS_EXT03 | Delay between ground station and vehicle below 100 ms. | ✓ |
 | plat_LLRs_COMMS_EXT04 | Link available more than 99 % of the time within range. | ✓ |

@@ -15,7 +15,7 @@ An FPV-style quadcopter that runs PX4. The next frame should have folding arms a
 | GNSS | Holybro Micro M10 | On a flight-controller UART |
 | RC receiver | TBS Crossfire Nano RX | CRSF |
 | Companion computer | NVIDIA Jetson Nano 4 GB | Runs the detector and the ROS 2 nodes |
-| Video link | Raspberry Pi with RubyFPV | Digital video to the ground. Still being tested |
+| Video link | Raspberry Pi with RubyFPV | Digital video to the ground. See [Datalink](/subsystems/datalink/) |
 | Power | PDB and UBEC | Separate supply for the electronics |
 
 The stack, from top to bottom: camera, then PDB, UBEC, flight controller, ESC, Raspberry Pi, RC receiver and Wi-Fi module, then the video antenna, the Jetson Nano and the battery at the bottom.
