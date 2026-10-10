@@ -7,9 +7,11 @@
  */
 
 :root {
-  --paco-dots: rgba(15, 128, 118, 0.10);
-  --paco-rings: rgba(15, 128, 118, 0.10);
-  --paco-glow: rgba(20, 153, 139, 0.10);
+  --paco-dots: rgba(0, 150, 135, 0.14);
+  --paco-rings: rgba(0, 150, 135, 0.16);
+  --paco-glow: rgba(0, 200, 175, 0.16);
+  --paco-glow-2: rgba(40, 120, 255, 0.10);
+  --paco-accent-2: #1f6fd1;
 
   --vp-font-family-base: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --vp-font-family-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
@@ -26,47 +28,50 @@
   --vp-c-border: #b9cfcb;
   --vp-c-gutter: #e3eeec;
 
-  --vp-c-brand-1: #0b6f64;
-  --vp-c-brand-2: #0f8076;
-  --vp-c-brand-3: #14998b;
-  --vp-c-brand-soft: rgba(15, 128, 118, 0.12);
+  --vp-c-brand-1: #007a6c;
+  --vp-c-brand-2: #00917f;
+  --vp-c-brand-3: #00a893;
+  --vp-c-brand-soft: rgba(0, 168, 147, 0.14);
 
-  --vp-home-hero-name-color: var(--vp-c-text-1);
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(115deg, var(--vp-c-brand-2) 10%, var(--paco-accent-2) 90%);
   --vp-home-hero-image-background-image: none;
   --vp-button-brand-text: #ffffff;
-  --vp-button-brand-bg: #0f8076;
-  --vp-button-brand-hover-bg: #0b6f64;
-  --vp-button-brand-active-bg: #0b6f64;
+  --vp-button-brand-bg: #00917f;
+  --vp-button-brand-hover-bg: #007a6c;
+  --vp-button-brand-active-bg: #007a6c;
 }
 
 .dark {
-  --paco-dots: rgba(46, 196, 176, 0.13);
-  --paco-rings: rgba(46, 196, 176, 0.09);
-  --paco-glow: rgba(46, 196, 176, 0.10);
+  --paco-dots: rgba(25, 227, 195, 0.16);
+  --paco-rings: rgba(25, 227, 195, 0.16);
+  --paco-glow: rgba(25, 227, 195, 0.20);
+  --paco-glow-2: rgba(61, 169, 255, 0.14);
+  --paco-accent-2: #3da9ff;
 
-  --vp-c-bg: #081214;
-  --vp-c-bg-alt: #0b181a;
-  --vp-c-bg-soft: #0f2023;
-  --vp-c-bg-elv: #0d1c1f;
-  --vp-c-text-1: #e6f4f1;
-  --vp-c-text-2: #a9c3bf;
-  --vp-c-text-3: #7f9a96;
-  --vp-c-divider: #17302f;
-  --vp-c-border: #24413f;
-  --vp-c-gutter: #040a0b;
+  --vp-c-bg: #061219;
+  --vp-c-bg-alt: #081820;
+  --vp-c-bg-soft: #0c222b;
+  --vp-c-bg-elv: #0a1d25;
+  --vp-c-text-1: #eafffb;
+  --vp-c-text-2: #a8c8c6;
+  --vp-c-text-3: #7d9d9c;
+  --vp-c-divider: #143036;
+  --vp-c-border: #1f4650;
+  --vp-c-gutter: #03090c;
 
-  --vp-c-brand-1: #5fe0cd;
-  --vp-c-brand-2: #2ec4b0;
-  --vp-c-brand-3: #1fa595;
-  --vp-c-brand-soft: rgba(46, 196, 176, 0.14);
+  --vp-c-brand-1: #6ffbe2;
+  --vp-c-brand-2: #19e3c3;
+  --vp-c-brand-3: #10b8a0;
+  --vp-c-brand-soft: rgba(25, 227, 195, 0.16);
 
-  --vp-button-brand-text: #04110f;
-  --vp-button-brand-bg: #2ec4b0;
-  --vp-button-brand-hover-bg: #5fe0cd;
-  --vp-button-brand-active-bg: #1fa595;
+  --vp-button-brand-text: #03140f;
+  --vp-button-brand-bg: #19e3c3;
+  --vp-button-brand-hover-bg: #6ffbe2;
+  --vp-button-brand-active-bg: #10b8a0;
   --vp-button-brand-border: transparent;
-  --vp-button-brand-hover-text: #04110f;
-  --vp-button-brand-active-text: #04110f;
+  --vp-button-brand-hover-text: #03140f;
+  --vp-button-brand-active-text: #03140f;
 }
 
 /* Top bar: logo + condensed wordmark */
@@ -85,9 +90,10 @@
 /* Home: dot matrix and range rings behind the hero */
 .VPHome {
   background-image:
-    radial-gradient(ellipse at 75% 0%, var(--paco-glow), transparent 60%),
+    radial-gradient(ellipse at 78% 8%, var(--paco-glow), transparent 55%),
+    radial-gradient(ellipse at 10% 90%, var(--paco-glow-2), transparent 50%),
     radial-gradient(var(--paco-dots) 1px, transparent 1.4px);
-  background-size: auto, 22px 22px;
+  background-size: auto, auto, 22px 22px;
 }
 
 .VPHero .image-container {
@@ -96,9 +102,10 @@
     transparent 0,
     transparent 46px,
     var(--paco-rings) 47px,
-    transparent 48px
+    transparent 48.5px
   );
   border-radius: 50%;
+  filter: drop-shadow(0 0 28px var(--paco-glow));
 }
 
 .VPHero .image-src {
@@ -169,7 +176,7 @@
   border: 1px solid var(--vp-c-divider);
   border-left: 3px solid var(--vp-c-divider);
   background-color: var(--vp-c-bg-elv);
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .VPFeature .title {
@@ -191,6 +198,11 @@
 
 .VPFeature.link:hover {
   border-color: var(--vp-c-brand-2);
+  box-shadow: 0 0 0 1px var(--vp-c-brand-soft), 0 8px 30px -10px var(--paco-glow);
+}
+
+.VPFeature.link:hover .title {
+  color: var(--vp-c-brand-1);
 }
 
 /* Docs */
