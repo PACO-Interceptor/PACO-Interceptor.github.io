@@ -59,6 +59,6 @@ Beyond that nothing is proven. The router stops before starting video if no radi
 
 ## Repository
 
-The fork is at [EnriqueRG3103/RubyFPV](https://github.com/EnriqueRG3103/RubyFPV). The changes are on the `vehicle-udp-video-source` branch, on top of RubyFPV 11.8.
+The fork is at [PACO-Interceptor/RubyFPV](https://github.com/PACO-Interceptor/RubyFPV). The changes are on the `vehicle-udp-video-source` branch, on top of RubyFPV 11.8.
 
 RubyFPV is released under the Ruby Licence, which is not an OSI licence. It requires the copyright and developer information to be preserved in the source, in binaries and in the user interface, and it places restrictions on use. Those terms carry over to this fork.
