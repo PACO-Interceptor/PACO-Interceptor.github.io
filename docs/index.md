@@ -4,7 +4,7 @@ layout: home
 hero:
   name: PACO Interceptor
   text: Catching drones with drones
-  tagline: Guidance, vision and hardware for a multirotor that finds and intercepts other drones. Built on PX4 and ROS 2.
+  tagline: Prototype of Aerial Counter-drone Operations. A multirotor that finds a drone with its own camera and takes it down by hitting it. Built on PX4 and ROS 2.
   image:
     light: /logo-light.svg
     dark: /logo-dark.svg
@@ -28,7 +28,7 @@ features:
     details: A YOLO detector trained for air-to-air views, meant to run on a Jetson Nano on board.
     link: /subsystems/vision
   - title: Hardware
-    details: The airframe, the companion computer, the video link and the recovery system.
+    details: The interceptor, its components and the spring-loaded parachute that brings it down safely.
     link: /subsystems/hardware
   - title: Simulation
     details: Two PX4 SITL vehicles in Gazebo, an interceptor and a target, to test everything before flying.
