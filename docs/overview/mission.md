@@ -20,7 +20,7 @@ This page summarises version 1 of the project's concept of operations (CONOPS). 
 |---|---|
 | Air vehicle | Detects the target with an on-board camera, estimates where it is and flies the interception. Detection and guidance run on the companion computer to keep latency low. |
 | Ground station (GS) | QGroundControl. Starts the mission, receives telemetry and video, and confirms the target before any attack. |
-| Data link | Two-way. The uplink carries commands, the downlink carries telemetry and live video. |
+| Data link | Two-way. The uplink carries commands, the downlink carries telemetry and live video. See [Datalink](/subsystems/datalink/). |
 | RC link | A dedicated switch on the pilot's radio takes manual control at any time, ignoring the companion computer. |
 | GNSS | Gives the global frame for take-off, return and geofencing. |
 

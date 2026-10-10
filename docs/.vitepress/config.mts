@@ -49,7 +49,17 @@ export default defineConfig({
           { text: 'Hardware', link: '/subsystems/hardware' },
           { text: 'Guidance', link: '/subsystems/guidance' },
           { text: 'Vision', link: '/subsystems/vision' },
-          { text: 'Control', link: '/subsystems/control' }
+          { text: 'Control', link: '/subsystems/control' },
+          {
+            text: 'Datalink',
+            link: '/subsystems/datalink/',
+            collapsed: false,
+            items: [
+              { text: 'Video pipeline', link: '/subsystems/datalink/pipeline' },
+              { text: 'RubyFPV fork', link: '/subsystems/datalink/rubyfpv' },
+              { text: 'Configuration', link: '/subsystems/datalink/configuration' }
+            ]
+          }
         ]
       },
       {
