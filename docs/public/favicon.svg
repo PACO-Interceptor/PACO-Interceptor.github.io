@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" rx="12" fill="#0a1517"/>
+  <mask id="paco-cut"><rect width="64" height="64" fill="#fff"/><path d="M4 50 L30 40" stroke="#000" stroke-width="2.4"/></mask>
+  <path d="M5 60 C 17 47 27 31 37 4 C 35 26 31 45 19 60 Z" fill="#e6f4f1" mask="url(#paco-cut)"/>
+  <path d="M36.5 29.5 L49 25" stroke="#2ec4b0" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M55 16 L56.26 21.74 L62 23 L56.26 24.26 L55 30 L53.74 24.26 L48 23 L53.74 21.74 Z" fill="#2ec4b0"/>
+</svg>
