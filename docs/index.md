@@ -5,6 +5,10 @@ hero:
   name: PACO Interceptor
   text: Catching drones with drones
   tagline: Guidance, vision and hardware for a multirotor that finds and intercepts other drones. Built on PX4 and ROS 2.
+  image:
+    light: /logo-light.svg
+    dark: /logo-dark.svg
+    alt: PACO Interceptor logo
   actions:
     - theme: brand
       text: Start here
