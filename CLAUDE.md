@@ -89,3 +89,17 @@ The look is deliberate. Change content freely; change the design only when asked
 Only public material: no CAD files, manufacturing data, budgets, keys, tokens, internal
 hostnames or personal data. Repositories that are still private are named without a link
 (as `detector-drones` in `software/repositories.md`) until they are made public.
+
+Personal data in particular: team members' names are fine, but never personal email
+addresses, home addresses or phone numbers, and never the exact place where flight tests
+happen (no addresses, coordinates, maps, or photos/EXIF that reveal it). Photos of the drone,
+the hardware or the simulation are fine.
+
+## Project diary
+
+`overview/diary.md` documents the process from the team's LinkedIn posts. One `##` per post with
+a short title and two or three plain sentences on what was done (prefix the date,
+`## YYYY-MM-DD · Title`, when it is known), newest first. Photos go in `docs/public/diary/` as
+`.webp`, cropped to the photo (no LinkedIn UI) and without metadata; videos stay on LinkedIn and
+are linked. The post links are listed at the end of the page. Check the post text and photos for
+the personal data above before using them.

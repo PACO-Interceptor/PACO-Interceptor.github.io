@@ -40,7 +40,7 @@ GZ_IP=127.0.0.1 PX4_GZ_MODEL_POSE="0,20" PX4_SIM_MODEL=gz_x500 ./build/px4_sitl_
 cd ~/ws_interceptor
 source /opt/ros/jazzy/setup.bash
 source install/setup.bash
-ros2 launch interceptor interceptor.launch.py modo:=pn
+ros2 launch interceptor interceptor.launch.py mode:=pn
 ```
 
 ```bash
