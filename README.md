@@ -7,7 +7,7 @@ Built with [VitePress](https://vitepress.dev), the same tool behind the [PX4 gui
 ## Local preview
 
 ```bash
-npm install
+npm ci               # installs the exact versions in package-lock.json
 npm run docs:dev     # http://localhost:5173
 npm run docs:build   # writes docs/.vitepress/dist
 ```
