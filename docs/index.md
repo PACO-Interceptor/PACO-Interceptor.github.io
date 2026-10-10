@@ -4,7 +4,7 @@ layout: home
 hero:
   name: PACO Interceptor
   text: Catching drones with drones
-  tagline: Prototype of Aerial Counter-drone Operations. A multirotor that finds a drone with its own camera and takes it down by hitting it. Built on PX4 and ROS 2.
+  tagline: Prototype of Aerial Counter-drone Operations. An autonomous interceptor that spots an intruding drone with its own camera, locks on and knocks it out of the sky. Powered by PX4 and ROS 2.
   image:
     light: /logo-light.svg
     dark: /logo-dark.svg
