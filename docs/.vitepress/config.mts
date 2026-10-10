@@ -39,7 +39,8 @@ export default defineConfig({
         text: 'Overview',
         items: [
           { text: 'Mission and CONOPS', link: '/overview/mission' },
-          { text: 'Requirements', link: '/overview/requirements' }
+          { text: 'Requirements', link: '/overview/requirements' },
+          { text: 'Test plan', link: '/overview/testing' }
         ]
       },
       {
