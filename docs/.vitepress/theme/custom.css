@@ -102,16 +102,18 @@
 }
 
 .VPHero .image-src {
-  max-width: 200px;
-  max-height: 200px;
+  width: 180px;
+  height: 180px;
+  max-width: none;
+  max-height: none;
 }
 
 @media (min-width: 640px) {
-  .VPHero .image-src { max-width: 240px; max-height: 240px; }
+  .VPHero .image-src { width: 220px; height: 220px; }
 }
 
 @media (min-width: 960px) {
-  .VPHero .image-src { max-width: 280px; max-height: 280px; }
+  .VPHero .image-src { width: 260px; height: 260px; }
 }
 
 .VPHero .heading::before {
