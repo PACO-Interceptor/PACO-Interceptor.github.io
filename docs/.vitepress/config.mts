@@ -31,7 +31,8 @@ export default defineConfig({
     nav: [
       { text: 'Overview', link: '/overview/mission', activeMatch: '/overview/' },
       { text: 'Subsystems', link: '/subsystems/guidance', activeMatch: '/subsystems/' },
-      { text: 'Software', link: '/software/simulation', activeMatch: '/software/' }
+      { text: 'Software', link: '/software/simulation', activeMatch: '/software/' },
+      { text: 'Diary', link: '/diary/', activeMatch: '/diary/' }
     ],
 
     sidebar: [
@@ -67,6 +68,12 @@ export default defineConfig({
         items: [
           { text: 'Run the simulation', link: '/software/simulation' },
           { text: 'Repositories', link: '/software/repositories' }
+        ]
+      },
+      {
+        text: 'Diary',
+        items: [
+          { text: 'Project diary', link: '/diary/' }
         ]
       }
     ],
