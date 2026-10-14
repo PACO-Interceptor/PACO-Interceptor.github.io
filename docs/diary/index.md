@@ -4,6 +4,14 @@ What happened, in the order it happened. Each entry starts from a post on [David
 
 The rest of the site describes the project as it is now. This page doesn't get rewritten: if something here is out of date, the linked page has the current version.
 
+## 2026-09-08 · Flight controller and ESP32 on the bench
+
+The drone connected to an ESP32, which runs the parachute deployment system. The first step is a serial bridge: the ESP32 forwards everything between its USB port (to the PC, `115200` baud) and a UART wired to the flight controller (`921600` baud, RX on GPIO 16, TX on GPIO 17).
+
+The parachute itself is described in [Hardware → Recovery system](/subsystems/hardware#recovery-system), and how it is tested in the [test plan](/overview/testing#safety-systems-first).
+
+![The drone on the bench, connected to an ESP32, with the Arduino IDE and a terminal on the screen behind it](/diary/2026-09-08-esp32-parachute.jpg)
+
 ## 2026-08-26 · First crash
 
 Things don't always go as planned. Smoke came out of Paco just before control was lost, and it crashed with a broken arm. Afterwards all four motors had charred winding insulation, one much worse than the others, but none was shorted.

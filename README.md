@@ -2,7 +2,7 @@
 
 Source of the project website: https://paco-interceptor.github.io
 
-Built with [VitePress](https://vitepress.dev), the same tool behind the [PX4 guide](https://docs.px4.io). A GitHub Actions workflow builds the site and publishes it to GitHub Pages on every push to `main`.
+A GitHub Actions workflow builds the site and publishes it to GitHub Pages on every push to `main`.
 
 ## Local preview
 
