@@ -66,22 +66,28 @@ The 3D form used in the code is in [Guidance → Proportional navigation](/subsy
 
 ## 2026-08-09 · Proportional navigation mode
 
-The first version of the interceptor package used pure pursuit: fly at the target's current position. This update adds a proportional navigation (PN) mode. Instead of aiming at the target, it tracks the line-of-sight rate and commands an acceleration proportional to it, the same principle used in missile guidance. It runs as a PX4 flight mode through the `px4_ros2` interface library.
+The first version of the interceptor package (2026-08-02, below) used pure pursuit. This update adds a proportional navigation (PN) mode. Instead of aiming at the target, it tracks the line-of-sight rate and commands an acceleration proportional to it, the same principle used in missile guidance. It runs as a PX4 flight mode through the `px4_ros2` interface library.
 
 PN works well at long range but gets unstable as the range shrinks, because the LOS-rate estimate becomes noisy up close. Below a minimum range (`7 m`) the mode switches to pure pursuit for a stable terminal approach.
 
-Both runs below are in SITL: two X500s in Gazebo, the interceptor (vehicle 1) and the target (vehicle 2), watched from QGroundControl. To run it yourself, see [Run the simulation](/software/simulation).
-
-**Pursuit.** The target hovers and the interceptor flies straight at it.
-
-<video controls muted playsinline preload="metadata" poster="/diary/2026-08-09-pursuit-sitl.jpg" style="width: 100%">
-  <source src="/diary/2026-08-09-pursuit-sitl.mp4" type="video/mp4">
-</video>
-
-**PN.** The target flies a mission and the interceptor, in PN mode, cuts across to meet it.
+The run below is in SITL: two X500s in Gazebo, the interceptor (vehicle 1) and the target (vehicle 2), watched from QGroundControl. The target flies a mission and the interceptor, in PN mode, cuts across to meet it. To run it yourself, see [Run the simulation](/software/simulation).
 
 <video controls muted playsinline preload="metadata" poster="/diary/2026-08-09-pn-sitl.jpg" style="width: 100%">
   <source src="/diary/2026-08-09-pn-sitl.mp4" type="video/mp4">
 </video>
 
 [Original post](https://www.linkedin.com/feed/update/urn:li:activity:7492151151623090176/)
+
+## 2026-08-02 · First interceptor package: pure pursuit
+
+The first ROS 2 package of the project: a simple interceptor mode for PX4. The interceptor uses pure pursuit, flying at the target's current position, with the GPS positions of both UAVs as input. It is built with tf2 broadcasters and listeners and a custom PX4 external mode.
+
+It was a proof of concept. The next step set out in the post was to estimate the target position from onboard sensors, such as a camera, and use that as the input.
+
+SITL run: two X500s in Gazebo, watched from QGroundControl. The target (vehicle 2) holds position and the interceptor (vehicle 1) flies straight at it.
+
+<video controls muted playsinline preload="metadata" poster="/diary/2026-08-02-pursuit-sitl.jpg" style="width: 100%">
+  <source src="/diary/2026-08-02-pursuit-sitl.mp4" type="video/mp4">
+</video>
+
+[Original post](https://www.linkedin.com/feed/update/urn:li:ugcPost:7489737165858476032/)
