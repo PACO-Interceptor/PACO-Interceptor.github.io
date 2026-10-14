@@ -16,9 +16,18 @@ The goal is sub-metre indoor navigation by combining these sensors with the IMU 
 
 ## 2026-08-26 · First crash
 
-Things don't always go as planned. Paco crashed, with a broken arm and a burnt motor.
+Things don't always go as planned. Smoke came out of Paco just before control was lost, and it crashed with a broken arm. Afterwards all four motors had charred winding insulation, one much worse than the others, but none was shorted.
 
-The logs suggest motor desync rather than a control problem: the ESC was still on its factory timing and demag settings. That isn't confirmed yet; it can only be checked under load once the new motors are in. The ESC settings are covered in [Hardware → ESC set-up](/subsystems/hardware#esc-set-up), and the step-by-step bring-up in the [test plan](/overview/testing#bringing-up-the-interceptor).
+What the log shows (flight of 2026-08-21):
+
+- The roll rate oscillated on its own up to ±240 °/s while the setpoint stayed flat.
+- A narrow, stable band at `18–20 Hz` showed up in the gyro spectrum in bursts. It wasn't there in bench tests without propellers.
+- Control was lost at about `52.16 s`. Just before, the four motor commands were balanced (≈ `0.17`); within 0.3 s they were driven to 0 / 1 / 1 / 0 and the allocator reported that the requested torque couldn't be achieved.
+- The battery went from about `24.1 V` at `11 A` to `19.2 V` at `40 A`, with peaks near `123 A`. The voltage drop came after the loss of control, not before.
+
+The first hypothesis was ESC desync: the ESC was still on its factory timing and demag settings. The log points to a sudden loss of thrust on one side, but on its own it can't tell desync apart from a motor, propeller or wiring failure, because BLHeli_S gives no RPM or current telemetry to PX4. The analysis is in [this thread on the PX4 forum](https://discuss.px4.io/t/help-on-analyzing-log-possible-esc-desync-leading-to-motor-failure/49473).
+
+What changes: the ESC is set up for each motor and propeller combination ([Hardware → ESC set-up](/subsystems/hardware#esc-set-up)), and the interceptor is brought up step by step, looking for the same signature on the bench with propellers before flying again ([test plan](/overview/testing#bringing-up-the-interceptor)).
 
 <img src="/diary/2026-08-26-paco-crash.jpg" alt="Paco after the crash, with a broken arm" width="360">
 
@@ -51,7 +60,7 @@ This is also why the PN mode falls back to pursuit at close range: very close to
 
 The 3D form used in the code is in [Guidance → Proportional navigation](/subsystems/guidance#proportional-navigation-pn).
 
-<img src="/diary/2026-08-13-pn-geometry.png" alt="Interceptor (red) and target (blue) paths with the line of sight between them" width="300">
+<img src="/diary/2026-08-13-pn-geometry.gif" alt="Animation of the interceptor (red) closing on the target (blue), with the line of sight between them" width="300">
 
 [Original post](https://www.linkedin.com/feed/update/urn:li:activity:7493584666403450880/)
 
