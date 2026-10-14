@@ -240,3 +240,8 @@
   overflow-x: auto;
   overflow-y: hidden;
 }
+
+.vp-doc img {
+  border-radius: 6px;
+  border: 1px solid var(--vp-c-divider);
+}
