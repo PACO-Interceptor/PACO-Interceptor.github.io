@@ -46,6 +46,5 @@ Tests go in this order: repeated deployments on the bench, a mass budget, a drop
 
 ## Tools
 
-- **CAD:** CATIA V5.
 - **Printing:** Bambu Lab A1, in PLA and PETG.
 - **Ground station:** QGroundControl.
