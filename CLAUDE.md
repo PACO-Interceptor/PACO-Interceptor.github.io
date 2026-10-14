@@ -94,3 +94,16 @@ Personal data in particular: team members' names are fine, but never personal em
 addresses, home addresses or phone numbers, and never the exact place where flight tests
 happen (no addresses, coordinates, maps, or photos/EXIF that reveal it). Photos of the drone,
 the hardware or the simulation are fine.
+
+## Project diary
+
+`docs/diary/index.md` tells the story of the project from the team's LinkedIn posts. One `##` per
+post, `## YYYY-MM-DD · Title` with the date the post was published, newest first. Each entry is a
+few plain sentences on what was done, links to the pages that hold the current details, and ends
+with `[Original post](...)`. Entries are not rewritten when the project changes: the linked pages
+carry the current version.
+
+Media go in `docs/public/diary/` as `YYYY-MM-DD-slug.ext`: photos as `.jpg` cropped to the photo
+(no LinkedIn UI), animations as `.gif`, videos as `.mp4` with a `.jpg` poster of the same name.
+Strip all metadata (EXIF, GPS, comments) before committing. Check the post text and the media for
+the personal data above; no maps, coordinates or views that reveal where flight tests happen.
