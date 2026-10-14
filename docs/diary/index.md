@@ -4,16 +4,6 @@ What happened, in the order it happened. Each entry starts from a post on [David
 
 The rest of the site describes the project as it is now. This page doesn't get rewritten: if something here is out of date, the linked page has the current version.
 
-## 2026-09-04 · Indoor flights with the X500 V2
-
-While Paco was packed away, the X500 V2 got a rangefinder and an optical flow sensor so it can fly indoors without GNSS.
-
-The goal is sub-metre indoor navigation by combining these sensors with the IMU and RF beacons.
-
-<img src="/diary/2026-09-04-x500-indoor.jpg" alt="X500 V2 hovering indoors with a rangefinder and an optical flow sensor" width="360">
-
-[Original post](https://www.linkedin.com/feed/update/urn:li:activity:7501527074587824129/)
-
 ## 2026-08-26 · First crash
 
 Things don't always go as planned. Smoke came out of Paco just before control was lost, and it crashed with a broken arm. Afterwards all four motors had charred winding insulation, one much worse than the others, but none was shorted.
