@@ -1,0 +1,78 @@
+# Project diary
+
+What happened, in the order it happened. Each entry starts from a post on [David Rodríguez's LinkedIn](https://www.linkedin.com/in/davidrelbahri/) and links to the pages that hold the current details. Newest first.
+
+The rest of the site describes the project as it is now. This page doesn't get rewritten: if something here is out of date, the linked page has the current version.
+
+## 2026-09-04 · Indoor flights with the X500 V2
+
+While Paco was packed away, the X500 V2 got a rangefinder and an optical flow sensor so it can fly indoors without GNSS.
+
+The goal is sub-metre indoor navigation by combining these sensors with the IMU and RF beacons.
+
+<img src="/diary/2026-09-04-x500-indoor.jpg" alt="X500 V2 hovering indoors with a rangefinder and an optical flow sensor" width="360">
+
+[Original post](https://www.linkedin.com/feed/update/urn:li:activity:7501527074587824129/)
+
+## 2026-08-26 · First crash
+
+Things don't always go as planned. Paco crashed, with a broken arm and a burnt motor.
+
+The logs suggest motor desync rather than a control problem: the ESC was still on its factory timing and demag settings. That isn't confirmed yet; it can only be checked under load once the new motors are in. The ESC settings are covered in [Hardware → ESC set-up](/subsystems/hardware#esc-set-up), and the step-by-step bring-up in the [test plan](/overview/testing#bringing-up-the-interceptor).
+
+<img src="/diary/2026-08-26-paco-crash.jpg" alt="Paco after the crash, with a broken arm" width="360">
+
+[Original post](https://www.linkedin.com/feed/update/urn:li:activity:7498265571935883264/)
+
+## 2026-08-19 · Meet Paco
+
+Paco, the first interceptor airframe, assembled and ready for flight testing. The component list is in [Hardware](/subsystems/hardware#paco).
+
+![Paco, the FPV-style interceptor, on the bench](/diary/2026-08-19-meet-paco.jpg)
+
+[Original post](https://www.linkedin.com/feed/update/urn:li:activity:7495728782348206080/)
+
+## 2026-08-13 · How proportional navigation works
+
+The proportional navigation law:
+
+$$
+a = N \, V_c \, \dot{\lambda}
+$$
+
+- $a$: commanded acceleration.
+- $\dot{\lambda}$: line-of-sight (LOS) rate between interceptor and target.
+- $V_c$: closing velocity.
+- $N$: navigation gain.
+
+The law commands an acceleration that corrects the path whenever the LOS rate drifts away from zero. $N$ sets how hard the interceptor corrects its heading; it is usually kept between 3 and 5 because of the vehicle's structural limits. The project uses `3.5`.
+
+This is also why the PN mode falls back to pursuit at close range: very close to the target, a small change in its path makes the LOS rate spike, and the resulting acceleration command has to be capped.
+
+The 3D form used in the code is in [Guidance → Proportional navigation](/subsystems/guidance#proportional-navigation-pn).
+
+<img src="/diary/2026-08-13-pn-geometry.png" alt="Interceptor (red) and target (blue) paths with the line of sight between them" width="300">
+
+[Original post](https://www.linkedin.com/feed/update/urn:li:activity:7493584666403450880/)
+
+## 2026-08-09 · Proportional navigation mode
+
+The first version of the interceptor package used pure pursuit: fly at the target's current position. This update adds a proportional navigation (PN) mode. Instead of aiming at the target, it tracks the line-of-sight rate and commands an acceleration proportional to it, the same principle used in missile guidance. It runs as a PX4 flight mode through the `px4_ros2` interface library.
+
+PN works well at long range but gets unstable as the range shrinks, because the LOS-rate estimate becomes noisy up close. Below a minimum range (`7 m`) the mode switches to pure pursuit for a stable terminal approach.
+
+Both runs below are in SITL: two X500s in Gazebo, the interceptor (vehicle 1) and the target (vehicle 2), watched from QGroundControl. To run it yourself, see [Run the simulation](/software/simulation).
+
+**Pursuit.** The target hovers and the interceptor flies straight at it.
+
+<video controls muted playsinline preload="metadata" poster="/diary/2026-08-09-pursuit-sitl.jpg" style="width: 100%">
+  <source src="/diary/2026-08-09-pursuit-sitl.mp4" type="video/mp4">
+</video>
+
+**PN.** The target flies a mission and the interceptor, in PN mode, cuts across to meet it.
+
+<video controls muted playsinline preload="metadata" poster="/diary/2026-08-09-pn-sitl.jpg" style="width: 100%">
+  <source src="/diary/2026-08-09-pn-sitl.mp4" type="video/mp4">
+</video>
+
+[Original post](https://www.linkedin.com/feed/update/urn:li:activity:7492151151623090176/)
