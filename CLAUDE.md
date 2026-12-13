@@ -9,6 +9,10 @@ The public website of the PACO Interceptor project, https://paco-interceptor.git
 workflow in `.github/workflows/deploy.yml` builds it and publishes it to GitHub Pages on every push
 to `main`, so whatever lands on `main` is live a minute later.
 
+In the repository settings, **Pages > Source must be "GitHub Actions"**. With "Deploy from a
+branch" GitHub publishes `README.md` through Jekyll instead of the VitePress build, and the site
+shows as a plain unstyled page.
+
 The code itself (ROS 2 workspace, guidance modes, launch files) lives in
 [ws_interceptor](https://github.com/PACO-Interceptor/ws_interceptor). This site only summarises it
 and links to its wiki; when the two disagree, ws_interceptor is right and the site is updated.
