@@ -40,7 +40,7 @@ docs/
 ├── overview/             mission and CONOPS, requirements, test plan
 ├── subsystems/           hardware, guidance, vision, control
 ├── software/             run the simulation, repositories
-├── public/               favicon.svg, logo-light.svg, logo-dark.svg (served from /)
+├── public/               favicon.svg, logo-*.svg, hero-*.svg (served from /)
 └── .vitepress/
     ├── config.mts        title, head tags, nav, sidebar, search, edit links
     └── theme/
@@ -71,6 +71,10 @@ The look is deliberate. Change content freely; change the design only when asked
 - **Signature details** to preserve: the dot grid and range rings behind the home hero, the mono
   `ROS 2 · PX4 · COMPUTER VISION` label above the hero name, the numbered feature cards
   (`01 / GUIDANCE`) with the teal edge on hover, and the four-point star before each h2.
+- **Home animation**: `hero-light.svg` / `hero-dark.svg` are the animated hero (radar sweep, target,
+  lock-on, intercept path) in CSS keyframes inside the SVG, no scripts; the hero text and cards rise
+  in from `custom.css`. Keep both SVGs in step, keep it light, and keep the `prefers-reduced-motion`
+  blocks.
 - **Logos** in `docs/public/` are hand-written SVGs with a light and a dark version; edit both
   together and keep the same colours as the CSS.
 - After any CSS or config change, check the home page and one doc page in both light and dark mode,
