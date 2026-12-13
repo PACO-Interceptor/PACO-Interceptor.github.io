@@ -109,18 +109,58 @@
 }
 
 .VPHero .image-src {
-  width: 180px;
-  height: 180px;
+  width: 240px;
+  height: 240px;
   max-width: none;
   max-height: none;
 }
 
 @media (min-width: 640px) {
-  .VPHero .image-src { width: 220px; height: 220px; }
+  .VPHero .image-src { width: 300px; height: 300px; }
 }
 
 @media (min-width: 960px) {
-  .VPHero .image-src { width: 260px; height: 260px; }
+  .VPHero .image-src { width: 340px; height: 340px; }
+}
+
+/* Home: staged entrance, like a product page. Plays once on load. */
+@keyframes paco-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes paco-scope {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+
+.VPHero .heading,
+.VPHero .tagline,
+.VPHero .actions,
+.VPHome .VPFeature {
+  animation: paco-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.VPHero .tagline { animation-delay: 0.12s; }
+.VPHero .actions { animation-delay: 0.22s; }
+
+.VPHero .image-container {
+  animation: paco-scope 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both;
+}
+
+.VPHome .VPFeatures .item:nth-child(1) .VPFeature { animation-delay: 0.32s; }
+.VPHome .VPFeatures .item:nth-child(2) .VPFeature { animation-delay: 0.40s; }
+.VPHome .VPFeatures .item:nth-child(3) .VPFeature { animation-delay: 0.48s; }
+.VPHome .VPFeatures .item:nth-child(4) .VPFeature { animation-delay: 0.56s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .VPHero .heading,
+  .VPHero .tagline,
+  .VPHero .actions,
+  .VPHero .image-container,
+  .VPHome .VPFeature {
+    animation: none;
+  }
 }
 
 .VPHero .heading::before {

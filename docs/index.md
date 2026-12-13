@@ -6,9 +6,9 @@ hero:
   text: Catching drones with drones
   tagline: Prototype of Aerial Counter-drone Operations. An autonomous interceptor that spots an intruding drone with its own camera, locks on and knocks it out of the sky. Powered by PX4 and ROS 2.
   image:
-    light: /logo-light.svg
-    dark: /logo-dark.svg
-    alt: PACO Interceptor logo
+    light: /hero-light.svg
+    dark: /hero-dark.svg
+    alt: Radar view of the interceptor locking on to a target drone
   actions:
     - theme: brand
       text: Start here
