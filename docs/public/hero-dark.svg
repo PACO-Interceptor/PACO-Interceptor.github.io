@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <!-- Home hero: radar sweep, a target crossing the scope and the interceptor's path to it. -->
+  <defs>
+    <mask id="paco-cut"><rect width="64" height="64" fill="#fff"/><path d="M4 50 L30 40" stroke="#000" stroke-width="2.4"/></mask>
+  </defs>
+  <style>
+    .sweep { transform-box: view-box; transform-origin: 160px 160px; animation: spin 6s linear infinite; }
+    .tgt { animation: fly 9s linear infinite; }
+    .reticle { animation: lock 9s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .label { animation: label 9s steps(1) infinite; }
+    .path { stroke-dasharray: 120; stroke-dashoffset: 120; animation: draw 9s ease-in infinite; }
+    .hit { transform-box: fill-box; transform-origin: center; animation: hit 9s ease-out infinite; }
+    .star { transform-box: fill-box; transform-origin: center; animation: twinkle 3s ease-in-out infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes fly {
+      0%, 8% { transform: translate(96px, -18px); opacity: 0; }
+      14% { opacity: 1; }
+      66% { transform: translate(0, 0); opacity: 1; }
+      70%, 100% { transform: translate(-6px, 1.5px); opacity: 0; }
+    }
+    @keyframes lock {
+      0%, 22% { opacity: 0; transform: scale(1.8); stroke: #3da9ff; }
+      28% { opacity: 1; transform: scale(1); }
+      31% { opacity: 0.2; } 34% { opacity: 1; } 37% { opacity: 0.2; }
+      40%, 66% { opacity: 1; transform: scale(1); stroke: #19e3c3; }
+      70%, 100% { opacity: 0; transform: scale(1); stroke: #19e3c3; }
+    }
+    @keyframes label { 0% { opacity: 0; } 40% { opacity: 1; } 68% { opacity: 0; } }
+    @keyframes draw {
+      0%, 36% { stroke-dashoffset: 120; opacity: 1; }
+      66% { stroke-dashoffset: 0; opacity: 1; }
+      84%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    @keyframes hit {
+      0%, 66% { transform: scale(0.2); opacity: 0; }
+      67% { opacity: 0.9; }
+      82%, 100% { transform: scale(2.6); opacity: 0; }
+    }
+    @keyframes twinkle { 50% { transform: scale(1.2); } }
+    @media (prefers-reduced-motion: reduce) {
+      .sweep, .tgt, .reticle, .label, .path, .hit, .star { animation: none; }
+      .path { stroke-dashoffset: 0; }
+      .hit { opacity: 0; }
+    }
+  </style>
+
+  <g class="sweep" fill="#19e3c3">
+    <path d="M160 160 L310.0 160.0 A150 150 0 0 0 309.4 146.9 Z" fill-opacity="0.2"/>
+    <path d="M160 160 L309.4 146.9 A150 150 0 0 0 307.7 134.0 Z" fill-opacity="0.169"/>
+    <path d="M160 160 L307.7 134.0 A150 150 0 0 0 304.9 121.2 Z" fill-opacity="0.14"/>
+    <path d="M160 160 L304.9 121.2 A150 150 0 0 0 301.0 108.7 Z" fill-opacity="0.113"/>
+    <path d="M160 160 L301.0 108.7 A150 150 0 0 0 295.9 96.6 Z" fill-opacity="0.088"/>
+    <path d="M160 160 L295.9 96.6 A150 150 0 0 0 289.9 85.0 Z" fill-opacity="0.066"/>
+    <path d="M160 160 L289.9 85.0 A150 150 0 0 0 282.9 74.0 Z" fill-opacity="0.046"/>
+    <path d="M160 160 L282.9 74.0 A150 150 0 0 0 274.9 63.6 Z" fill-opacity="0.029"/>
+    <path d="M160 160 L274.9 63.6 A150 150 0 0 0 266.1 53.9 Z" fill-opacity="0.015"/>
+    <path d="M160 160 L266.1 53.9 A150 150 0 0 0 256.4 45.1 Z" fill-opacity="0.005"/>
+    <path d="M160 160 L310 160" stroke="#19e3c3" stroke-opacity="0.45" stroke-width="1"/>
+  </g>
+
+  <path class="path" d="M218 134 Q 252 110 246 70" fill="none" stroke="#19e3c3" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 5"/>
+
+  <g transform="translate(246 70)">
+    <g class="tgt">
+      <g stroke="#eafffb" stroke-width="1.6" fill="none">
+        <path d="M-6 -6 L6 6 M6 -6 L-6 6"/>
+        <circle cx="-6" cy="-6" r="3"/><circle cx="6" cy="-6" r="3"/>
+        <circle cx="-6" cy="6" r="3"/><circle cx="6" cy="6" r="3"/>
+      </g>
+      <g class="reticle" fill="none" stroke="#19e3c3" stroke-width="1.6">
+        <path d="M-15 -9 V-15 H-9 M9 -15 H15 V-9 M15 9 V15 H9 M-9 15 H-15 V9"/>
+      </g>
+      <text class="label" x="19" y="-12" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="8" letter-spacing="1" fill="#19e3c3">LOCK</text>
+    </g>
+    <circle class="hit" r="10" fill="none" stroke="#19e3c3" stroke-width="2"/>
+  </g>
+
+  <g transform="translate(83 83) scale(2.4)">
+    <path d="M5 60 C 17 47 27 31 37 4 C 35 26 31 45 19 60 Z" fill="#eafffb" mask="url(#paco-cut)"/>
+    <path d="M36.5 29.5 L49 25" stroke="#19e3c3" stroke-width="2.6" stroke-linecap="round"/>
+    <path class="star" d="M55 16 L56.26 21.74 L62 23 L56.26 24.26 L55 30 L53.74 24.26 L48 23 L53.74 21.74 Z" fill="#19e3c3"/>
+  </g>
+</svg>
