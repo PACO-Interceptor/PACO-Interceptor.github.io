@@ -8,7 +8,7 @@ Video is the demanding half. The camera and the detector both live on the Jetson
 
 | Hop | Carries | Format |
 |---|---|---|
-| Camera → Jetson | Raw frames | CSI or USB |
+| Camera → Jetson | Raw frames | CSI |
 | Jetson | Detection and encoding | H.264 |
 | Jetson → Raspberry Pi | Encoded video | RTP over UDP, Ethernet |
 | Raspberry Pi → ground | Video and telemetry | RubyFPV over 5.8 GHz |
@@ -35,4 +35,4 @@ So the Pi had to learn to take video from the network. What was added, and why i
 | Radio link | Blocked, no Wi-Fi adapter fitted |
 | Latency | Not measured |
 
-The vehicle refuses to start its router without at least one radio interface, and the video source only opens once the router is running. So nothing has received a frame yet. Fitting an RTL8812AU adapter unblocks both the radio link and the first end-to-end test.
+The vehicle refuses to start its router without at least one radio interface, and the video source only opens once the router is running. So nothing has received a frame yet. Fitting the chosen adapter, a BL-M8812EU2 module (RTL8812EU chip), unblocks both the radio link and the first end-to-end test.

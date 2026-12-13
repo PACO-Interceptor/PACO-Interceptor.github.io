@@ -2,7 +2,7 @@
 
 The vision system finds the target drone in the camera image and gives its centre, which is what the camera and the guidance aim at. It has to work from another drone, in flight, on a Jetson Nano.
 
-The code is in the `detector-drones` repository, which is moving to this organization.
+The code is in the `drone-detector` repository of this organization, which is not public yet.
 
 ## How it works
 

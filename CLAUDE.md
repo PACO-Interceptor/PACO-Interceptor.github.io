@@ -88,7 +88,7 @@ The look is deliberate. Change content freely; change the design only when asked
 
 Only public material: no CAD files, manufacturing data, budgets, keys, tokens, internal
 hostnames or personal data. Repositories that are still private are named without a link
-(as `detector-drones` in `software/repositories.md`) until they are made public.
+(as `drone-detector` in `software/repositories.md`) until they are made public.
 
 Personal data in particular: team members' names are fine, but never personal email
 addresses, home addresses or phone numbers, and never the exact place where flight tests
